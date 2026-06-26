@@ -59,6 +59,7 @@ class BaseVariationalQuantumWrapper:
         self.target_encoder = target_encoder
         self.prediction_decoder = prediction_decoder
         self.fit_kwargs = dict(fit_kwargs or {})
+        self.fit_kwargs_ = None
 
     def _create_vqc(self):
         vqc_class = load_backend_attr(self.backend, "VariationalQuantumCircuit")
@@ -112,6 +113,7 @@ class BaseVariationalQuantumWrapper:
         fit_kwargs = dict(default_kwargs)
         fit_kwargs.update(self.fit_kwargs)
         fit_kwargs.update(kwargs)
+        self.fit_kwargs_ = dict(fit_kwargs)
 
         vqc = self._get_vqc()
         fit_result = vqc.fit(features, encoded_targets, **fit_kwargs)

@@ -38,6 +38,12 @@ Install both backends:
 pip install "quantum-learn[all]"
 ```
 
+Install Hugging Face Hub support:
+
+```bash
+pip install "quantum-learn[hf]"
+```
+
 Install from source:
 
 ```bash
@@ -114,6 +120,23 @@ raw_outputs = vqc.predict(features)
 ```
 
 You can also override the task defaults by supplying custom target encoders, prediction decoders, probability decoders, ansatz functions, or fit-time VQC options.
+
+Save a trained classifier locally and push it to the Hugging Face Hub:
+
+```python
+from qlearn import VariationalQuantumClassifier
+
+model = VariationalQuantumClassifier()
+model.fit(X_train, y_train)
+
+model.save_pretrained("./iris-vqc")
+model.push_to_hub("KUQCI/iris-vqc-pennylane")
+
+loaded = VariationalQuantumClassifier.from_pretrained("KUQCI/iris-vqc-pennylane")
+print(loaded.predict(X_test))
+```
+
+Hub support is optional. Install it with `pip install "quantum-learn[hf]"`.
 
 ## API Notes
 
