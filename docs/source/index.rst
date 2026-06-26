@@ -23,6 +23,12 @@ Install a backend before using its quantum classes:
 
 The base install does not include a quantum execution backend. Use a backend extra whenever you want to run quantum feature maps or variational circuits.
 
+Install Hugging Face Hub support when you want to push or load models from the Hub:
+
+.. code-block:: bash
+
+   pip install "quantum-learn[hf]"
+
 Backend structure
 -----------------
 
@@ -84,9 +90,25 @@ Use the generic VQC directly when you want explicit control over outputs and los
    )
    raw_outputs = vqc.predict(features)
 
+Save and reload a trained VQC classifier with Hugging Face-compatible artifacts:
+
+.. code-block:: python
+
+   from qlearn import VariationalQuantumClassifier
+
+   model = VariationalQuantumClassifier()
+   model.fit(X_train, y_train)
+
+   model.save_pretrained("./iris-vqc")
+   model.push_to_hub("KUQCI/iris-vqc-pennylane")
+
+   loaded = VariationalQuantumClassifier.from_pretrained("KUQCI/iris-vqc-pennylane")
+   print(loaded.predict(X_test))
+
 API Reference
 -------------
 
 .. toctree::
 
+   huggingface_hub
    api

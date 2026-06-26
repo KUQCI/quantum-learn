@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantum-learn"
-version = "2.0.0"
+version = "2.1.0"
 description = "quantum-learn: quantum machine learning in Python"
 readme = "README.md"
 authors = [{ name = "OsamaMIT", email = "author@example.com" }]
@@ -25,4 +25,5 @@ classifiers = [
 [project.optional-dependencies]
 pennylane = ["pennylane"]
 qiskit = ["qiskit"]
-all = ["pennylane", "qiskit"]
+hf = ["huggingface_hub>=0.23.0"]
+all = ["pennylane", "qiskit", "huggingface_hub>=0.23.0"]

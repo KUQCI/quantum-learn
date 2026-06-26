@@ -38,6 +38,12 @@ Install both backends:
 pip install "quantum-learn[all]"
 ```
 
+Install Hugging Face Hub support:
+
+```bash
+pip install "quantum-learn[hf]"
+```
+
 Install from source:
 
 ```bash
@@ -115,11 +121,38 @@ raw_outputs = vqc.predict(features)
 
 You can also override the task defaults by supplying custom target encoders, prediction decoders, probability decoders, ansatz functions, or fit-time VQC options.
 
+Save a trained classifier locally and push it to the Hugging Face Hub:
+
+```python
+from qlearn import VariationalQuantumClassifier
+
+model = VariationalQuantumClassifier()
+model.fit(X_train, y_train)
+
+model.save_pretrained("./iris-vqc")
+model.push_to_hub("KUQCI/iris-vqc-pennylane")
+
+loaded = VariationalQuantumClassifier.from_pretrained("KUQCI/iris-vqc-pennylane")
+print(loaded.predict(X_test))
+```
+
+`save_pretrained()` writes a transparent artifact directory with `config.json`,
+`weights.npz`, `metadata.json`, and a Hugging Face-compatible `README.md` model
+card. Hub support is optional. Install it with
+`pip install "quantum-learn[hf]"`.
+
+The current safe serialization path supports the default
+`VariationalQuantumClassifier` workflow with a `qlearn` backend VQC. Custom
+encoders, decoders, ansatz callables, callable measurements, and callable losses
+are rejected because they cannot be reconstructed safely without arbitrary code
+execution.
+
 ## API Notes
 
 - `fit()` is the primary training method. `train()` remains available as an alias for compatibility.
 - `HybridClustering.predict()` now requires a fitted model. Use `fit_predict()` when you want clustering in a single call.
 - `VariationalQuantumClassifier` defaults to probability outputs and cross-entropy training, with automatic label encoding and `predict_proba()`.
+- `VariationalQuantumClassifier` supports Hugging Face-compatible `save_pretrained()`, `from_pretrained()`, and `push_to_hub()` for default safe-serializable VQC classifiers.
 - `VariationalQuantumRegressor` defaults to expectation-value outputs and MSE training, with automatic target scaling and inverse-scaling at prediction time.
 - `VariationalQuantumCircuit` now supports configurable `measurement`, `measurement_wires`, and `loss` values in `fit()`.
 - Both wrappers still accept custom target encoders and decoders when you want full control.
