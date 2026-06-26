@@ -110,4 +110,5 @@ API Reference
 
 .. toctree::
 
+   huggingface_hub
    api
