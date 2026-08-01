@@ -18,11 +18,13 @@ release = '0.1.0'
 extensions = [
     'sphinx.ext.autodoc',   # Automatically generate documentation from docstrings
     'sphinx.ext.napoleon',  # Support for Google style docstrings
+    'qiskit_sphinx_theme',
 ]
 
 templates_path = ['_templates']
 exclude_patterns = []
 
 # -- Options for HTML output -------------------------------------------------
-html_theme = 'sphinx_rtd_theme'
-html_static_path = ['_static']
+html_theme = 'qiskit-ecosystem'
+html_title = f'{project} {release}'
+html_static_path = []
