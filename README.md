@@ -1,5 +1,6 @@
 # quantum-learn
 
+[![Qiskit Ecosystem](https://qisk.it/e-f07e354e)](https://qisk.it/e)
 [![PyPI Version](https://img.shields.io/pypi/v/quantum-learn.svg)](https://pypi.org/project/quantum-learn/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OsamaMIT/quantum-learn/blob/main/LICENSE)
 [![Python Versions](https://img.shields.io/pypi/pyversions/quantum-learn.svg)](https://pypi.org/project/quantum-learn/)
