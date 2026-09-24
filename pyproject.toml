@@ -24,6 +24,6 @@ classifiers = [
 
 [project.optional-dependencies]
 pennylane = ["pennylane"]
-qiskit = ["qiskit"]
+qiskit = ["qiskit<3"]
 hf = ["huggingface_hub>=0.23.0"]
-all = ["pennylane", "qiskit", "huggingface_hub>=0.23.0"]
+all = ["pennylane", "qiskit<3", "huggingface_hub>=0.23.0"]
